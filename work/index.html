@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Selected Work / Futureproof AV</title>
+<meta name="description" content="Case studies in technical direction and installation for immersive art, museums and venues, by John Ray Rappa.">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap');
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg: #0a0a0f; --bg-raised: #111118; --bg-card: #16161f;
+    --text: #e8e4df; --text-dim: rgba(232, 228, 223, 0.55);
+    --accent: rgb(180, 160, 130); --accent-dim: rgba(180, 160, 130, 0.3);
+    --border: rgba(180, 160, 130, 0.12);
+    --mono: 'Space Mono', 'Courier New', monospace;
+    --sans: 'Inter', -apple-system, system-ui, sans-serif;
+  }
+  body { background: var(--bg); color: var(--text); font-family: var(--sans); font-weight: 300; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  .topbar { max-width: 1000px; margin: 0 auto; padding: 1.5rem 2rem; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; }
+  .topbar a { color: var(--accent-dim); }
+  .topbar a:hover { color: var(--accent); }
+  main { max-width: 1000px; margin: 0 auto; padding: 4rem 2rem 6rem; }
+  .label { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.8rem; }
+  h1 { font-weight: 300; font-size: clamp(1.8rem, 4vw, 2.4rem); margin-bottom: 1rem; }
+  .intro { color: var(--text-dim); max-width: 640px; margin-bottom: 3rem; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+  .card { background: var(--bg-card); border: 1px solid var(--border); transition: border-color 0.3s ease, background 0.3s ease; display: block; }
+  .card:hover { border-color: var(--accent-dim); background: var(--bg-raised); }
+  .card img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .card .body { padding: 1.5rem; }
+  .card .eyebrow { font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.6rem; }
+  .card h2 { font-weight: 500; font-size: 1.05rem; line-height: 1.35; margin-bottom: 0.6rem; }
+  .card p { font-size: 0.85rem; color: var(--text-dim); line-height: 1.6; }
+
+  @media (hover: hover) {
+    .card img, .work-card img { filter: grayscale(1) contrast(1.05); transition: filter 0.6s ease; }
+    .card:hover img, .work-card:hover img { filter: none; }
+  }
+  footer { text-align: center; padding: 3rem 2rem; border-top: 1px solid var(--border); font-family: var(--mono); font-size: 0.65rem; color: var(--accent-dim); letter-spacing: 0.05em; }
+</style>
+</head>
+<body>
+<nav class="topbar"><a href="/">Futureproof AV</a></nav>
+<main>
+  <div class="label">Selected Work</div>
+  <h1>Work</h1>
+  <p class="intro">Selected jobs and how they got done.</p>
+  <div class="cards">
+    <a class="card" href="/work/hybycozo-paine-2025/">
+      <img src="/work/hybycozo-paine-2025/img/card.jpg" alt="Steel polyhedron on the lawn of the Paine mansion at dusk" loading="lazy">
+      <div class="body">
+        <div class="eyebrow">HYBYCOZO / Paine Art Center / 2025</div>
+        <h2>HYBYCOZO at the Paine Art Center</h2>
+        <p>36+ illuminated sculptures through a historic mansion and four acres of gardens. Four people, four days.</p>
+      </div>
+    </a>
+  </div>
+</main>
+<footer>Futureproof AV / Los Angeles, CA</footer>
+</body>
+</html>
