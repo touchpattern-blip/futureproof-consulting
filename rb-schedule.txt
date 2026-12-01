@@ -1,10 +1,10 @@
 // RB Schedule -> Calendar feed. Save this in Excel as:  RB Schedule Sync
-// Returns Gio's whole assigned schedule (every row with hours in the Gio column),
-// for the whole year (Jan 1 forward, past + future), as calendar-ready events.
-// v4 (2026-11-30): finds the newest year-named tab that has a Gio column (any prefix: RBW/TECH...), reads DISPLAYED text (immune to
-// cells turning into real Excel dates), matches a "Gio..." header loosely, and if it finds nothing
-// it STOPS WITH AN ERROR instead of returning an empty list (an empty list made the flow wipe the
-// calendar). Read the reason in the flow's run history.
+// Returns Gio's whole assigned schedule (every row with hours in the Gio column) as calendar events.
+// v5 (2026-11-30): reads EVERY year-named tab from last year forward that has a Gio column
+// ("TECH 2026", "TECH 2027", any prefix), so renames and new-year tabs need no edits. Reads
+// DISPLAYED text (immune to real-date cells). If it finds nothing it STOPS WITH AN ERROR instead of
+// returning an empty list (an empty list made the flow wipe the calendar: the 11/2026 outage was
+// "RBW 2026" being renamed "TECH 2026"). Read the reason in the flow's run history.
 
 interface Ev {
   subject: string;
@@ -17,27 +17,22 @@ interface Ev {
 }
 
 function main(workbook: ExcelScript.Workbook): Ev[] {
-  // newest year-named tab ("RBW 2026", "TECH 2026", ...) that actually has a Gio column.
-  // Picks by CONTENT, so a tab rename can't silently break the feed again (11/30: RBW 2026 -> TECH 2026).
-  const names: string[] = [];
-  const cands: { ws: ExcelScript.Worksheet; year: number }[] = [];
+  const thisYear = new Date().getFullYear();
+  const seen: { [k: string]: boolean } = {};
+  const out: Ev[] = [];
+  const report: string[] = [];
   for (const ws of workbook.getWorksheets()) {
-    names.push(ws.getName());
     const m = ws.getName().match(/(20\d{2})/);
-    if (m) cands.push({ ws, year: Number(m[1]) });
+    if (!m || Number(m[1]) < thisYear - 1) { report.push(ws.getName() + ": skipped"); continue; }
+    const used = ws.getUsedRange();
+    if (!used) { report.push(ws.getName() + ": empty"); continue; }
+    report.push(ws.getName() + ": " + oneSheet(used.getTexts(), Number(m[1]), seen, out));
   }
-  cands.sort((a, b) => b.year - a.year);
-  let sheet: ExcelScript.Worksheet | undefined = undefined;
-  let YEAR = 0;
-  let used: ExcelScript.Range | undefined = undefined;
-  for (const c of cands) {
-    const u = c.ws.getUsedRange();
-    if (!u) continue;
-    const t = u.getTexts();
-    if (t.some(row => row.some(v => /^gio\b/i.test(String(v).trim())))) { sheet = c.ws; YEAR = c.year; used = u; break; }
-  }
-  if (!sheet || !used) throw new Error("No year-named tab with a 'Gio' column. Tabs: " + names.join(", "));
-  const vals = used.getTexts();   // displayed text, so real-date cells still read as "11/30"
+  if (out.length === 0) throw new Error("0 events. " + report.join(" | ") + ". Calendar left untouched.");
+  return out;
+}
+
+function oneSheet(vals: string[][], YEAR: number, seen: { [k: string]: boolean }, out: Ev[]): string {
 
   // Locate columns from the repeated header row (positions are constant across the sheet).
   const want = ["Order #","Total SO Cost","Install Cost","Ship Date","Install Date",
@@ -56,7 +51,7 @@ function main(workbook: ExcelScript.Workbook): Ev[] {
   }
   const cOrder = col["Order #"], cSales = col["Salesperson"], cNotes = col["Notes"], cGio = col["Gio"];
 
-  if (col["Gio"] === undefined) throw new Error("No 'Gio' column header found in " + sheet.getName());
+  if (col["Gio"] === undefined) return "no Gio column";
   // optional weekday prefix ("Mon 11/30"), optional /YYYY on either date
   const dateRe = /^\s*(?:[A-Za-z]{3,9}\.?,?\s+)?(\d{1,2})\/(\d{1,2})(?:\/\d{2,4})?(?:\s*-\s*(\d{1,2})\/(\d{1,2})(?:\/\d{2,4})?)?/;
   const timeRe = /(\d{1,2})(?::(\d{2}))?\s*([ap])\.?m\.?(?![a-z])/i;
@@ -73,8 +68,6 @@ function main(workbook: ExcelScript.Workbook): Ev[] {
   const cutoff = new Date(Date.UTC(YEAR, 0, 1));
 
   let dated = 0, withGio = 0;
-  const seen: { [k: string]: boolean } = {};
-  const out: Ev[] = [];
 
   for (let r = 0; r < vals.length; r++) {
     const a = String(vals[r][0]).trim();
@@ -135,6 +128,5 @@ function main(workbook: ExcelScript.Workbook): Ev[] {
     out.push({ subject: title, start, end, isAllDay, location, body, uid });
   }
 
-  if (out.length === 0) throw new Error(`0 events from ${sheet.getName()}: ${vals.length} rows, ${dated} dated rows in column A, ${withGio} with Gio hours (Gio col ${col["Gio"]}). Calendar left untouched.`);
-  return out;
+  return `${dated} dated rows, ${withGio} with Gio hours`;
 }
