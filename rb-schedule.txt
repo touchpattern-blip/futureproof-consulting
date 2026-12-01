@@ -1,7 +1,7 @@
 // RB Schedule -> Calendar feed. Save this in Excel as:  RB Schedule Sync
 // Returns Gio's whole assigned schedule (every row with hours in the Gio column),
 // for the whole year (Jan 1 forward, past + future), as calendar-ready events.
-// v3 (2026-11-30): finds the newest "RBW <year>" tab by itself, reads DISPLAYED text (immune to
+// v4 (2026-11-30): finds the newest year-named tab that has a Gio column (any prefix: RBW/TECH...), reads DISPLAYED text (immune to
 // cells turning into real Excel dates), matches a "Gio..." header loosely, and if it finds nothing
 // it STOPS WITH AN ERROR instead of returning an empty list (an empty list made the flow wipe the
 // calendar). Read the reason in the flow's run history.
@@ -17,18 +17,26 @@ interface Ev {
 }
 
 function main(workbook: ExcelScript.Workbook): Ev[] {
-  // newest tab named like "RBW 2026" / "RBW 2027"
-  let sheet: ExcelScript.Worksheet | undefined = undefined;
-  let YEAR = 0;
+  // newest year-named tab ("RBW 2026", "TECH 2026", ...) that actually has a Gio column.
+  // Picks by CONTENT, so a tab rename can't silently break the feed again (11/30: RBW 2026 -> TECH 2026).
   const names: string[] = [];
+  const cands: { ws: ExcelScript.Worksheet; year: number }[] = [];
   for (const ws of workbook.getWorksheets()) {
     names.push(ws.getName());
-    const m = ws.getName().match(/RBW\s*(\d{4})/i);
-    if (m && Number(m[1]) > YEAR) { YEAR = Number(m[1]); sheet = ws; }
+    const m = ws.getName().match(/(20\d{2})/);
+    if (m) cands.push({ ws, year: Number(m[1]) });
   }
-  if (!sheet) throw new Error("No tab named like 'RBW 2026'. Tabs: " + names.join(", "));
-  const used = sheet.getUsedRange();
-  if (!used) throw new Error("Tab " + sheet.getName() + " is empty");
+  cands.sort((a, b) => b.year - a.year);
+  let sheet: ExcelScript.Worksheet | undefined = undefined;
+  let YEAR = 0;
+  let used: ExcelScript.Range | undefined = undefined;
+  for (const c of cands) {
+    const u = c.ws.getUsedRange();
+    if (!u) continue;
+    const t = u.getTexts();
+    if (t.some(row => row.some(v => /^gio\b/i.test(String(v).trim())))) { sheet = c.ws; YEAR = c.year; used = u; break; }
+  }
+  if (!sheet || !used) throw new Error("No year-named tab with a 'Gio' column. Tabs: " + names.join(", "));
   const vals = used.getTexts();   // displayed text, so real-date cells still read as "11/30"
 
   // Locate columns from the repeated header row (positions are constant across the sheet).
