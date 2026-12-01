@@ -1,7 +1,10 @@
 // RB Schedule -> Calendar feed. Save this in Excel as:  RB Schedule Sync
 // Returns Gio's whole assigned schedule (every row with hours in the Gio column),
 // for the whole year (Jan 1 forward, past + future), as calendar-ready events.
-// NOTE: YEAR is fixed to the sheet name below; update both when the 2027 tab arrives.
+// v3 (2026-11-30): finds the newest "RBW <year>" tab by itself, reads DISPLAYED text (immune to
+// cells turning into real Excel dates), matches a "Gio..." header loosely, and if it finds nothing
+// it STOPS WITH AN ERROR instead of returning an empty list (an empty list made the flow wipe the
+// calendar). Read the reason in the flow's run history.
 
 interface Ev {
   subject: string;
@@ -14,14 +17,19 @@ interface Ev {
 }
 
 function main(workbook: ExcelScript.Workbook): Ev[] {
-  const SHEET = "RBW 2026";
-  const YEAR = 2026;
-
-  const sheet = workbook.getWorksheet(SHEET);
-  if (!sheet) return [];
+  // newest tab named like "RBW 2026" / "RBW 2027"
+  let sheet: ExcelScript.Worksheet | undefined = undefined;
+  let YEAR = 0;
+  const names: string[] = [];
+  for (const ws of workbook.getWorksheets()) {
+    names.push(ws.getName());
+    const m = ws.getName().match(/RBW\s*(\d{4})/i);
+    if (m && Number(m[1]) > YEAR) { YEAR = Number(m[1]); sheet = ws; }
+  }
+  if (!sheet) throw new Error("No tab named like 'RBW 2026'. Tabs: " + names.join(", "));
   const used = sheet.getUsedRange();
-  if (!used) return [];
-  const vals = used.getValues();
+  if (!used) throw new Error("Tab " + sheet.getName() + " is empty");
+  const vals = used.getTexts();   // displayed text, so real-date cells still read as "11/30"
 
   // Locate columns from the repeated header row (positions are constant across the sheet).
   const want = ["Order #","Total SO Cost","Install Cost","Ship Date","Install Date",
@@ -31,14 +39,18 @@ function main(workbook: ExcelScript.Workbook): Ev[] {
     let hits = 0;
     for (let c = 0; c < vals[r].length; c++) if (want.indexOf(String(vals[r][c]).trim()) >= 0) hits++;
     if (hits >= 4) for (let c = 0; c < vals[r].length; c++) {
-      const t = String(vals[r][c]).trim();
+      let t = String(vals[r][c]).trim();
+      if (/^gio\b/i.test(t)) t = "Gio";             // "Gio", "Gio Ray", "Gio hrs"...
+      if (/^order\s*#?$/i.test(t)) t = "Order #";
       if (want.indexOf(t) >= 0 && col[t] === undefined) col[t] = c;
     }
     if (col["Salesperson"] !== undefined && col["Gio"] !== undefined && col["Order #"] !== undefined) break;
   }
   const cOrder = col["Order #"], cSales = col["Salesperson"], cNotes = col["Notes"], cGio = col["Gio"];
 
-  const dateRe = /^\s*(\d{1,2})\/(\d{1,2})(?:\s*-\s*(\d{1,2})\/(\d{1,2}))?/;
+  if (col["Gio"] === undefined) throw new Error("No 'Gio' column header found in " + sheet.getName());
+  // optional weekday prefix ("Mon 11/30"), optional /YYYY on either date
+  const dateRe = /^\s*(?:[A-Za-z]{3,9}\.?,?\s+)?(\d{1,2})\/(\d{1,2})(?:\/\d{2,4})?(?:\s*-\s*(\d{1,2})\/(\d{1,2})(?:\/\d{2,4})?)?/;
   const timeRe = /(\d{1,2})(?::(\d{2}))?\s*([ap])\.?m\.?(?![a-z])/i;
   const pad = (n: number) => (n < 10 ? "0" + n : "" + n);
   const isoDate = (mo: number, da: number) => `${YEAR}-${pad(mo)}-${pad(da)}`;
@@ -52,6 +64,7 @@ function main(workbook: ExcelScript.Workbook): Ev[] {
   // Keep the whole year (Jan 1 forward) so past jobs stay on the calendar as a record.
   const cutoff = new Date(Date.UTC(YEAR, 0, 1));
 
+  let dated = 0, withGio = 0;
   const seen: { [k: string]: boolean } = {};
   const out: Ev[] = [];
 
@@ -59,9 +72,11 @@ function main(workbook: ExcelScript.Workbook): Ev[] {
     const a = String(vals[r][0]).trim();
     const m = a.match(dateRe);
     if (!m) continue;
+    dated++;
 
     const gioVal = cGio !== undefined ? String(vals[r][cGio]).trim() : "";
     if (gioVal === "" || gioVal === "0") continue;   // WHOLE assigned schedule = Gio has hours
+    withGio++;
 
     const mo = Number(m[1]), da = Number(m[2]);
     const emo = m[3] ? Number(m[3]) : mo, eda = m[4] ? Number(m[4]) : da;
@@ -112,5 +127,6 @@ function main(workbook: ExcelScript.Workbook): Ev[] {
     out.push({ subject: title, start, end, isAllDay, location, body, uid });
   }
 
+  if (out.length === 0) throw new Error(`0 events from ${sheet.getName()}: ${vals.length} rows, ${dated} dated rows in column A, ${withGio} with Gio hours (Gio col ${col["Gio"]}). Calendar left untouched.`);
   return out;
 }
