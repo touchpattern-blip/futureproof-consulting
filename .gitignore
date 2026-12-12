@@ -1,0 +1,10 @@
+# PUBLIC SITE ONLY (S533 2026-12-12, Gio: no Rose Brand / proprietary / internal data public).
+# Whitelist: anything not listed below stays local and is never committed.
+/*
+!/.gitignore
+!/CNAME
+!/index.html
+!/work/
+!/sovereign-ai.html
+!/whitepaper.html
+!/links.html
