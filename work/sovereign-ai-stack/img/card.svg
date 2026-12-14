@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 810" width="1080" height="810" role="img" aria-label="Three machines: an always-on server for capture, home automation and scheduled agents; a laptop for agent sessions, notes, search and memory; a GPU desktop for local models, the photo archive and backups. Phone input goes to the server, frontier models are called from the laptop on request.">
+<rect width="1080" height="810" fill="#111118"/>
+<g transform="translate(40,85)" font-family="Space Mono, Courier New, monospace">
+<defs><marker id="sta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="rgb(180,160,130)"/></marker></defs>
+<rect x="40" y="160" width="260" height="330" fill="#0a0a0f" stroke="rgb(232,228,223)" stroke-width="1.8"/>
+<text x="60" y="192" font-size="16" fill="rgb(180,160,130)">SERVER</text>
+<text x="60" y="214" font-size="12" fill="rgba(180,160,130,0.75)">ALWAYS ON</text>
+<line x1="60" y1="230" x2="280" y2="230" stroke="rgba(232,228,223,0.25)" stroke-width="1"/>
+<text x="60" y="262" font-size="14" fill="rgb(232,228,223)">Messaging bridge</text>
+<text x="60" y="294" font-size="14" fill="rgb(232,228,223)">Voice transcription</text>
+<text x="60" y="326" font-size="14" fill="rgb(232,228,223)">Capture log, markdown</text>
+<text x="60" y="358" font-size="14" fill="rgb(232,228,223)">File sync</text>
+<text x="60" y="390" font-size="14" fill="rgb(232,228,223)">Home automation</text>
+<text x="60" y="422" font-size="14" fill="rgb(232,228,223)">Scheduled agents</text>
+<text x="60" y="454" font-size="14" fill="rgb(232,228,223)">Health checks, 10 min</text>
+<rect x="370" y="160" width="260" height="330" fill="#0a0a0f" stroke="rgb(232,228,223)" stroke-width="1.8"/>
+<text x="390" y="192" font-size="16" fill="rgb(180,160,130)">LAPTOP</text>
+<text x="390" y="214" font-size="12" fill="rgba(180,160,130,0.75)">CURATOR</text>
+<line x1="390" y1="230" x2="610" y2="230" stroke="rgba(232,228,223,0.25)" stroke-width="1"/>
+<text x="390" y="262" font-size="14" fill="rgb(232,228,223)">AI agent sessions</text>
+<text x="390" y="294" font-size="14" fill="rgb(232,228,223)">Notes vault, plain text</text>
+<text x="390" y="326" font-size="14" fill="rgb(232,228,223)">Keyword + semantic search</text>
+<text x="390" y="358" font-size="14" fill="rgb(232,228,223)">Knowledge graph</text>
+<text x="390" y="390" font-size="14" fill="rgb(232,228,223)">Session open + close</text>
+<text x="390" y="422" font-size="14" fill="rgb(232,228,223)">Cross-session memory</text>
+<rect x="700" y="160" width="260" height="330" fill="#0a0a0f" stroke="rgb(232,228,223)" stroke-width="1.8"/>
+<text x="720" y="192" font-size="16" fill="rgb(180,160,130)">GPU DESKTOP</text>
+<text x="720" y="214" font-size="12" fill="rgba(180,160,130,0.75)">LOCAL MODELS</text>
+<line x1="720" y1="230" x2="940" y2="230" stroke="rgba(232,228,223,0.25)" stroke-width="1"/>
+<text x="720" y="262" font-size="14" fill="rgb(232,228,223)">Local LLM, fully in VRAM</text>
+<text x="720" y="294" font-size="14" fill="rgb(232,228,223)">Embeddings for memory</text>
+<text x="720" y="326" font-size="14" fill="rgb(232,228,223)">Photo archive</text>
+<text x="720" y="358" font-size="14" fill="rgb(232,228,223)">CLIP search + faces</text>
+<text x="720" y="390" font-size="14" fill="rgb(232,228,223)">Versioned backups</text>
+<text x="720" y="422" font-size="14" fill="rgb(232,228,223)">Two mirrored drives</text>
+<rect x="40" y="30" width="260" height="70" fill="#0a0a0f" stroke="rgb(180,160,130)" stroke-width="1.5"/>
+<text x="170" y="60" text-anchor="middle" font-size="15" fill="rgb(180,160,130)">PHONE</text>
+<text x="170" y="82" text-anchor="middle" font-size="11" fill="rgba(180,160,130,0.75)">voice, messages, links, photos</text>
+<rect x="370" y="30" width="260" height="70" fill="#0a0a0f" stroke="rgba(180,160,130,0.75)" stroke-width="1.2" stroke-dasharray="6 5"/>
+<text x="500" y="60" text-anchor="middle" font-size="15" fill="rgb(180,160,130)">FRONTIER MODELS</text>
+<text x="500" y="82" text-anchor="middle" font-size="11" fill="rgba(180,160,130,0.75)">cloud, reasoning on request</text>
+<line x1="170" y1="100" x2="170" y2="155" stroke="rgb(180,160,130)" stroke-width="1.5" marker-end="url(#sta)"/>
+<line x1="500" y1="100" x2="500" y2="155" stroke="rgba(180,160,130,0.75)" stroke-width="1.3" stroke-dasharray="6 5" marker-end="url(#sta)"/>
+<line x1="302" y1="250" x2="366" y2="250" stroke="rgb(180,160,130)" stroke-width="1.5" marker-end="url(#sta)"/>
+<line x1="368" y1="264" x2="304" y2="264" stroke="rgb(180,160,130)" stroke-width="1.5" marker-end="url(#sta)"/>
+<text x="335" y="240" text-anchor="middle" font-size="11" fill="rgba(180,160,130,0.75)">SYNC</text>
+<line x1="632" y1="250" x2="696" y2="250" stroke="rgb(180,160,130)" stroke-width="1.5" marker-end="url(#sta)"/>
+<text x="665" y="240" text-anchor="middle" font-size="11" fill="rgba(180,160,130,0.75)">MODELS</text>
+<line x1="632" y1="380" x2="696" y2="380" stroke="rgb(180,160,130)" stroke-width="1.2" stroke-dasharray="5 5" marker-end="url(#sta)"/>
+<text x="665" y="370" text-anchor="middle" font-size="11" fill="rgba(180,160,130,0.75)">BACKUP</text>
+<line x1="170" y1="490" x2="170" y2="545" stroke="rgb(180,160,130)" stroke-width="1.5" marker-end="url(#sta)"/>
+<rect x="40" y="548" width="260" height="56" fill="#0a0a0f" stroke="rgb(180,160,130)" stroke-width="1.5"/>
+<text x="170" y="573" text-anchor="middle" font-size="15" fill="rgb(180,160,130)">HOUSE</text>
+<text x="170" y="592" text-anchor="middle" font-size="11" fill="rgba(180,160,130,0.75)">lights, plugs, sensors</text>
+<line x1="830" y1="490" x2="830" y2="545" stroke="rgb(180,160,130)" stroke-width="1.5" marker-end="url(#sta)"/>
+<rect x="700" y="548" width="260" height="56" fill="#0a0a0f" stroke="rgb(180,160,130)" stroke-width="1.5"/>
+<text x="830" y="573" text-anchor="middle" font-size="15" fill="rgb(180,160,130)">PRINTERS</text>
+<text x="830" y="592" text-anchor="middle" font-size="11" fill="rgba(180,160,130,0.75)">shipping labels, slips</text>
+<text x="500" y="580" text-anchor="middle" font-size="12" fill="rgba(180,160,130,0.6)">PLAIN TEXT IS THE RECORD</text>
+<text x="500" y="598" text-anchor="middle" font-size="12" fill="rgba(180,160,130,0.6)">INDEXES ARE REBUILT FROM IT</text>
+</g>
+</svg>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Sovereign AI Stack / Futureproof AV</title>
+<meta name="description" content="A self-hosted, local-first AI system across three machines: capture, memory, search, local models, scheduled agents and home automation, designed and run by John Ray Rappa.">
+<meta property="og:title" content="The Sovereign AI Stack / Futureproof AV">
+<meta property="og:description" content="Three machines, local models, plain-text memory and scheduled agents, running every day at home.">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="/work/work.css">
+</head>
+<body>
+<nav class="topbar">
+  <a href="/">Futureproof AV</a>
+  <a href="/work/">Selected Work</a>
+  <a href="/about/">About</a>
+  <a href="/about/resume.pdf">Resume</a>
+</nav>
+
+<header class="title">
+  <div class="eyebrow">Case Study / Systems and AI / Futureproof AV / 2026</div>
+  <h1>The Sovereign AI Stack</h1>
+  <p class="dek">A self-hosted AI system across three machines in one house: a laptop where the work happens, an always-on server that listens and runs scheduled jobs, and a GPU desktop that runs local models and holds the archive. In daily use for capture, memory, search, scheduled agents and the house itself.</p>
+</header>
+
+<div class="hero">
+  <div class="diagram">
+<svg viewBox="0 0 1000 640" role="img" aria-label="Three machines: an always-on server for capture, home automation and scheduled agents; a laptop for agent sessions, notes, search and memory; a GPU desktop for local models, the photo archive and backups. Phone input goes to the server, frontier models are called from the laptop on request.">
+<g font-family="Space Mono, monospace">
+<defs><marker id="sta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="rgb(180,160,130)"/></marker></defs>
+<rect x="40" y="160" width="260" height="330" fill="#0a0a0f" stroke="rgb(232,228,223)" stroke-width="1.8"/>
+<text x="60" y="192" font-size="16" fill="rgb(180,160,130)">SERVER</text>
+<text x="60" y="214" font-size="12" fill="rgba(180,160,130,0.75)">ALWAYS ON</text>
+<line x1="60" y1="230" x2="280" y2="230" stroke="rgba(232,228,223,0.25)" stroke-width="1"/>
+<text x="60" y="262" font-size="14" fill="rgb(232,228,223)">Messaging bridge</text>
+<text x="60" y="294" font-size="14" fill="rgb(232,228,223)">Voice transcription</text>
+<text x="60" y="326" font-size="14" fill="rgb(232,228,223)">Capture log, markdown</text>
+<text x="60" y="358" font-size="14" fill="rgb(232,228,223)">File sync</text>
+<text x="60" y="390" font-size="14" fill="rgb(232,228,223)">Home automation</text>
+<text x="60" y="422" font-size="14" fill="rgb(232,228,223)">Scheduled agents</text>
+<text x="60" y="454" font-size="14" fill="rgb(232,228,223)">Health checks, 10 min</text>
+<rect x="370" y="160" width="260" height="330" fill="#0a0a0f" stroke="rgb(232,228,223)" stroke-width="1.8"/>
+<text x="390" y="192" font-size="16" fill="rgb(180,160,130)">LAPTOP</text>
+<text x="390" y="214" font-size="12" fill="rgba(180,160,130,0.75)">CURATOR</text>
+<line x1="390" y1="230" x2="610" y2="230" stroke="rgba(232,228,223,0.25)" stroke-width="1"/>
+<text x="390" y="262" font-size="14" fill="rgb(232,228,223)">AI agent sessions</text>
+<text x="390" y="294" font-size="14" fill="rgb(232,228,223)">Notes vault, plain text</text>
+<text x="390" y="326" font-size="14" fill="rgb(232,228,223)">Keyword + semantic search</text>
+<text x="390" y="358" font-size="14" fill="rgb(232,228,223)">Knowledge graph</text>
+<text x="390" y="390" font-size="14" fill="rgb(232,228,223)">Session open + close</text>
+<text x="390" y="422" font-size="14" fill="rgb(232,228,223)">Cross-session memory</text>
+<rect x="700" y="160" width="260" height="330" fill="#0a0a0f" stroke="rgb(232,228,223)" stroke-width="1.8"/>
+<text x="720" y="192" font-size="16" fill="rgb(180,160,130)">GPU DESKTOP</text>
+<text x="720" y="214" font-size="12" fill="rgba(180,160,130,0.75)">LOCAL MODELS</text>
+<line x1="720" y1="230" x2="940" y2="230" stroke="rgba(232,228,223,0.25)" stroke-width="1"/>
+<text x="720" y="262" font-size="14" fill="rgb(232,228,223)">Local LLM, fully in VRAM</text>
+<text x="720" y="294" font-size="14" fill="rgb(232,228,223)">Embeddings for memory</text>
+<text x="720" y="326" font-size="14" fill="rgb(232,228,223)">Photo archive</text>
+<text x="720" y="358" font-size="14" fill="rgb(232,228,223)">CLIP search + faces</text>
+<text x="720" y="390" font-size="14" fill="rgb(232,228,223)">Versioned backups</text>
+<text x="720" y="422" font-size="14" fill="rgb(232,228,223)">Two mirrored drives</text>
+<rect x="40" y="30" width="260" height="70" fill="#0a0a0f" stroke="rgb(180,160,130)" stroke-width="1.5"/>
+<text x="170" y="60" text-anchor="middle" font-size="15" fill="rgb(180,160,130)">PHONE</text>
+<text x="170" y="82" text-anchor="middle" font-size="11" fill="rgba(180,160,130,0.75)">voice, messages, links, photos</text>
+<rect x="370" y="30" width="260" height="70" fill="#0a0a0f" stroke="rgba(180,160,130,0.75)" stroke-width="1.2" stroke-dasharray="6 5"/>
+<text x="500" y="60" text-anchor="middle" font-size="15" fill="rgb(180,160,130)">FRONTIER MODELS</text>
+<text x="500" y="82" text-anchor="middle" font-size="11" fill="rgba(180,160,130,0.75)">cloud, reasoning on request</text>
+<line x1="170" y1="100" x2="170" y2="155" stroke="rgb(180,160,130)" stroke-width="1.5" marker-end="url(#sta)"/>
+<line x1="500" y1="100" x2="500" y2="155" stroke="rgba(180,160,130,0.75)" stroke-width="1.3" stroke-dasharray="6 5" marker-end="url(#sta)"/>
+<line x1="302" y1="250" x2="366" y2="250" stroke="rgb(180,160,130)" stroke-width="1.5" marker-end="url(#sta)"/>
+<line x1="368" y1="264" x2="304" y2="264" stroke="rgb(180,160,130)" stroke-width="1.5" marker-end="url(#sta)"/>
+<text x="335" y="240" text-anchor="middle" font-size="11" fill="rgba(180,160,130,0.75)">SYNC</text>
+<line x1="632" y1="250" x2="696" y2="250" stroke="rgb(180,160,130)" stroke-width="1.5" marker-end="url(#sta)"/>
+<text x="665" y="240" text-anchor="middle" font-size="11" fill="rgba(180,160,130,0.75)">MODELS</text>
+<line x1="632" y1="380" x2="696" y2="380" stroke="rgb(180,160,130)" stroke-width="1.2" stroke-dasharray="5 5" marker-end="url(#sta)"/>
+<text x="665" y="370" text-anchor="middle" font-size="11" fill="rgba(180,160,130,0.75)">BACKUP</text>
+<line x1="170" y1="490" x2="170" y2="545" stroke="rgb(180,160,130)" stroke-width="1.5" marker-end="url(#sta)"/>
+<rect x="40" y="548" width="260" height="56" fill="#0a0a0f" stroke="rgb(180,160,130)" stroke-width="1.5"/>
+<text x="170" y="573" text-anchor="middle" font-size="15" fill="rgb(180,160,130)">HOUSE</text>
+<text x="170" y="592" text-anchor="middle" font-size="11" fill="rgba(180,160,130,0.75)">lights, plugs, sensors</text>
+<line x1="830" y1="490" x2="830" y2="545" stroke="rgb(180,160,130)" stroke-width="1.5" marker-end="url(#sta)"/>
+<rect x="700" y="548" width="260" height="56" fill="#0a0a0f" stroke="rgb(180,160,130)" stroke-width="1.5"/>
+<text x="830" y="573" text-anchor="middle" font-size="15" fill="rgb(180,160,130)">PRINTERS</text>
+<text x="830" y="592" text-anchor="middle" font-size="11" fill="rgba(180,160,130,0.75)">shipping labels, slips</text>
+<text x="500" y="580" text-anchor="middle" font-size="12" fill="rgba(180,160,130,0.6)">PLAIN TEXT IS THE RECORD</text>
+<text x="500" y="598" text-anchor="middle" font-size="12" fill="rgba(180,160,130,0.6)">INDEXES ARE REBUILT FROM IT</text>
+</g>
+</svg>
+    <figcaption><span class="tag">DIAGRAM</span>The three machines and what each one does. Hostnames and network details left out.</figcaption>
+  </div>
+</div>
+
+<section>
+  <div class="section-label">01 / The Job</div>
+  <h2>An assistant that remembers, at home</h2>
+  <div class="prose">
+    <p>The goal was an AI working setup that carries context from one session to the next, keeps the records on local disk, and keeps working when the laptop lid is closed. Frontier models are called for the hard reasoning. What they read and write lands in plain text on the home machines, and the routine jobs run on local models.</p>
+    <p>The design and the reasoning behind it are written up in <a href="/whitepaper.html">The Sovereign AI Stack</a> whitepaper.</p>
+  </div>
+</section>
+
+<section>
+  <div class="section-label">02 / Facts</div>
+  <div class="facts">
+    <div class="fact"><div class="k">Machines</div><div class="v">3</div><div class="s">Laptop, server, GPU desktop</div></div>
+    <div class="fact"><div class="k">Local model</div><div class="v">9B parameters</div><div class="s">Fully in 8 GB of VRAM</div></div>
+    <div class="fact"><div class="k">Photo archive</div><div class="v">18,000+ items</div><div class="s">Searchable locally</div></div>
+    <div class="fact"><div class="k">Health checks</div><div class="v">Every 10 min</div></div>
+    <div class="fact"><div class="k">Backups</div><div class="v">Nightly</div><div class="s">Two drives, restore tested</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="section-label">03 / The Build</div>
+  <h2>Three roles</h2>
+  <div class="prose">
+    <p><strong>The server</strong> never sleeps. Messages, voice notes and links sent from a phone arrive there, voice is transcribed locally, and everything is written to a daily capture log in plain text that syncs to the laptop. It also runs home automation for lights, plugs and sensors, DNS filtering for the house, and the scheduled agents: mail triage that drafts replies for review, a store's sale watch and label printing, and a public-data monitor that only alerts when independent sources agree.</p>
+    <p><strong>The laptop</strong> is where agent sessions happen. A notes vault in plain markdown, keyword and semantic search over it, a knowledge graph of people and projects, and a cross-session memory service. Each session opens with the last session's handoff and anything captured since, and closes with a structured save.</p>
+    <p><strong>The GPU desktop</strong> serves the local language model and the embedding model the memory layer depends on, hosts the photo archive with local image search and face recognition, and holds versioned backups of the other machines on two mirrored drives.</p>
+    <p>Most of the tooling was built by directing AI coding agents against written specs, then checking each result against the spec before it went into daily use.</p>
+  </div>
+</section>
+
+<section>
+  <div class="section-label">04 / One Decision</div>
+  <h2>Watch for failures that look like success</h2>
+  <div class="prose">
+    <p>When the GPU desktop lost its graphics card after a power event, the memory service kept answering reads while every write failed in the background. Sessions reported a clean save for eleven days and saved nothing. The fix was not more retries. The server now probes every model endpoint every ten minutes and writes the result to a heartbeat file the laptop reads at the start of every session, so a dead service shows up before any work depends on it.</p>
+    <p>Backups follow the same rule. The nightly backup was not counted as working until a file had been restored from it and compared byte for byte.</p>
+  </div>
+</section>
+
+<section>
+  <div class="section-label">Credits</div>
+  <div class="credits">
+    <div class="r">System design, integration + operation</div><div>John Ray Rappa, Futureproof AV</div>
+    <div class="r">Write-up</div><div><a href="/whitepaper.html">The Sovereign AI Stack, whitepaper</a></div>
+    <div class="r">Service</div><div><a href="/sovereign-ai.html">Sovereign AI Audit</a></div>
+  </div>
+</section>
+
+<section class="contact">
+  <div class="section-label">Contact</div>
+  <h2>Tell me about your project</h2>
+  <p>Describe what you're building. I'll follow up within 24 hours with an honest assessment of whether I'm the right fit.</p>
+  <a href="mailto:futureproofav@gmail.com?subject=Project%20Inquiry" class="cta">futureproofav@gmail.com</a>
+</section>
+
+<footer>Futureproof AV / Los Angeles, CA</footer>
+
+</body>
+</html>

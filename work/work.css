@@ -14,7 +14,8 @@
   a { color: var(--accent); text-decoration: none; }
   a:hover { color: var(--text); }
 
-  .topbar { max-width: 1000px; margin: 0 auto; padding: 1.5rem 2rem; display: flex; justify-content: space-between; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; }
+  .topbar { max-width: 1000px; margin: 0 auto; padding: 1.5rem 2rem; display: flex; flex-wrap: wrap; gap: 0.6rem 1.6rem; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; }
+  .topbar a:first-child { margin-right: auto; }
   .topbar a { color: var(--accent-dim); }
   .topbar a:hover { color: var(--accent); }
 
@@ -74,3 +75,23 @@
   @media (max-width: 480px) { .grid2, .grid3 { grid-template-columns: 1fr; } }
 
   .hero img { max-height: 85vh; object-fit: cover; object-position: center 60%; }
+
+  /* Linked tiles (HYBYCOZO hub, About disciplines) */
+  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 1rem; margin: 2rem 0 0; }
+  .tile { display: block; background: var(--bg-card); border: 1px solid var(--border); color: var(--text); transition: border-color 0.3s ease, background 0.3s ease; }
+  .tile:hover { border-color: var(--accent-dim); background: var(--bg-raised); color: var(--text); }
+  .tile img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .tile .t-body { padding: 0.9rem 1rem 1.1rem; }
+  .tile .t-eyebrow { font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.4rem; }
+  .tile h3 { font-weight: 400; font-size: 0.95rem; line-height: 1.35; }
+  .tile p { font-size: 0.8rem; color: var(--text-dim); line-height: 1.5; margin-top: 0.35rem; }
+  @media (hover: hover) {
+    .tile img { filter: grayscale(1) contrast(1.05); transition: filter 0.6s ease; }
+    .tile:hover img { filter: none; }
+  }
+
+  /* Plain lists inside prose, and the hero diagram on systems studies */
+  .prose ul { margin: 0 0 1.2rem 1.1rem; }
+  .prose li { margin-bottom: 0.45rem; }
+  .hero .diagram { margin: 0; }
+  .links { display: flex; flex-wrap: wrap; gap: 0.8rem 1.6rem; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 1.5rem; }
