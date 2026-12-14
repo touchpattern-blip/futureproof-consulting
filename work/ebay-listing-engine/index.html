@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>An AI eBay listing engine / Futureproof AV</title>
+<meta name="description" content="A listing and fulfillment pipeline for eBay: phone photos in, priced listings out, and after a sale the label and packing slip print on their own. Runs unattended on a home server.">
+<meta property="og:title" content="An AI eBay listing engine / Futureproof AV">
+<meta property="og:description" content="Phone photos in, priced listings out. After a sale the label and packing slip print on their own.">
+<meta property="og:image" content="https://futureproofav.com/work/ebay-listing-engine/img/card.jpg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="/work/work.css">
+</head>
+<body>
+
+<nav class="topbar">
+  <a href="/">Futureproof AV</a>
+  <a href="/work/">Selected Work</a>
+  <a href="/about/">About</a>
+  <a href="/about/resume.pdf">Resume</a>
+</nav>
+
+<header class="title">
+  <div class="eyebrow">Case Study / Systems and AI / Los Angeles / 2026</div>
+  <h1>An AI eBay listing engine</h1>
+  <p class="dek">A stock of surplus AV, security and home automation gear, plus items sold on consignment for family. Each listing took an evening of research and typing. The engine takes phone photos and turns them into priced listings, and when something sells it buys the label and prints the paperwork without anyone at the desk.</p>
+</header>
+
+<div class="hero">
+  <div class="diagram">
+    <svg viewBox="0 0 900 470" role="img" aria-label="Pipeline diagram. Listing side: photos, identify, price from sold comps, draft copy and item specifics, preflight checks, publish through the eBay API. Sale side: sale watch, buy label, print label, print packing slip, ledger, notify.">
+      <g font-family="Space Mono, monospace">
+        <text x="30" y="40" font-size="13" fill="rgb(180,160,130)" letter-spacing="2">LISTING</text>
+        <text x="30" y="250" font-size="13" fill="rgb(180,160,130)" letter-spacing="2">AFTER A SALE</text>
+      </g>
+      <g fill="#16161f" stroke="rgba(180,160,130,0.55)" stroke-width="1.3">
+        <rect x="30" y="60" width="120" height="110"/><rect x="174" y="60" width="120" height="110"/><rect x="318" y="60" width="120" height="110"/>
+        <rect x="462" y="60" width="120" height="110"/><rect x="606" y="60" width="120" height="110"/><rect x="750" y="60" width="120" height="110"/>
+        <rect x="30" y="270" width="120" height="110"/><rect x="174" y="270" width="120" height="110"/><rect x="318" y="270" width="120" height="110"/>
+        <rect x="462" y="270" width="120" height="110"/><rect x="606" y="270" width="120" height="110"/><rect x="750" y="270" width="120" height="110"/>
+      </g>
+      <g stroke="rgb(180,160,130)" stroke-width="1.3" fill="none">
+        <path d="M150 115 H170 M164 109 L170 115 L164 121"/><path d="M294 115 H314 M308 109 L314 115 L308 121"/><path d="M438 115 H458 M452 109 L458 115 L452 121"/>
+        <path d="M582 115 H602 M596 109 L602 115 L596 121"/><path d="M726 115 H746 M740 109 L746 115 L740 121"/>
+        <path d="M150 325 H170 M164 319 L170 325 L164 331"/><path d="M294 325 H314 M308 319 L314 325 L308 331"/><path d="M438 325 H458 M452 319 L458 325 L452 331"/>
+        <path d="M582 325 H602 M596 319 L602 325 L596 331"/><path d="M726 325 H746 M740 319 L746 325 L740 331"/>
+        <path d="M810 170 V205 H90 V262 M84 256 L90 262 L96 256" stroke-dasharray="5 4"/>
+      </g>
+      <g font-family="Space Mono, monospace" font-size="13" fill="rgb(232,228,223)" text-anchor="middle">
+        <text x="90" y="98">PHOTOS</text><text x="234" y="98">IDENTIFY</text><text x="378" y="98">PRICE</text>
+        <text x="522" y="98">DRAFT</text><text x="666" y="98">PREFLIGHT</text><text x="810" y="98">PUBLISH</text>
+        <text x="90" y="308">SALE WATCH</text><text x="234" y="308">BUY LABEL</text><text x="378" y="308">LABEL</text>
+        <text x="522" y="308">SLIP</text><text x="666" y="308">LEDGER</text><text x="810" y="308">NOTIFY</text>
+      </g>
+      <g font-family="Space Mono, monospace" font-size="10.5" fill="rgba(232,228,223,0.6)" text-anchor="middle">
+        <text x="90" y="124">phone shots</text><text x="90" y="139">per item</text>
+        <text x="234" y="124">model, serial,</text><text x="234" y="139">condition</text>
+        <text x="378" y="124">from sold</text><text x="378" y="139">comps</text>
+        <text x="522" y="124">title, copy,</text><text x="522" y="139">item specifics</text>
+        <text x="666" y="124">condition,</text><text x="666" y="139">weight, floor</text>
+        <text x="810" y="124">eBay API,</text><text x="810" y="139">then verify</text>
+        <text x="90" y="334">checks for</text><text x="90" y="349">paid orders</text>
+        <text x="234" y="334">capped at what</text><text x="234" y="349">the buyer paid</text>
+        <text x="378" y="334">4x6 thermal</text><text x="378" y="349">printer</text>
+        <text x="522" y="334">paper, other</text><text x="522" y="349">printer</text>
+        <text x="666" y="334">one record,</text><text x="666" y="349">both machines</text>
+        <text x="810" y="334">message on</text><text x="810" y="349">done or halt</text>
+      </g>
+      <g font-family="Space Mono, monospace" font-size="11" fill="rgba(180,160,130,0.6)">
+        <text x="30" y="440">EBAY LISTING ENGINE / PIPELINE / SCHEMATIC</text>
+        <text x="870" y="440" text-anchor="end">SALE SIDE RUNS UNATTENDED ON A HOME SERVER</text>
+      </g>
+    </svg>
+    <figcaption><span class="tag">DIAGRAM</span>The two halves of the pipeline. Listing stops on anything it can't verify. The sale side runs on its own.</figcaption>
+  </div>
+</div>
+
+<section>
+  <div class="section-label">01 / The Job</div>
+  <h2>Listing was the slow part</h2>
+  <div class="prose">
+    <p>The stock was a mix: control processors, touchscreens, security panels, network gear, camera accessories, and a few designer pieces sold for a family member on consignment. Each item needed the same chores. Work out exactly what it is, find what it actually sold for recently, write a title that search will find, fill in every item specific eBay asks for, set a price and an offer floor, then list it. After a sale, buy a label, print it, print a packing slip, and keep track of what shipped.</p>
+    <p>The engine was designed to take every one of those chores except the judgment calls. Photos and a few facts go in. A person still confirms condition and packs the box.</p>
+  </div>
+</section>
+
+<section>
+  <div class="section-label">02 / Facts</div>
+  <div class="facts">
+    <div class="fact"><div class="k">First run</div><div class="v">June 2026</div><div class="s">Three consigned items</div></div>
+    <div class="fact"><div class="k">Items through intake</div><div class="v">29</div><div class="s">Through December 2026</div></div>
+    <div class="fact"><div class="k">Orders in the print ledger</div><div class="v">13</div><div class="s">Label and slip, logged</div></div>
+    <div class="fact"><div class="k">Unattended sale to label</div><div class="v">10 minutes</div><div class="s">Order at 2 a.m., nobody awake</div></div>
+    <div class="fact"><div class="k">Runs on</div><div class="v">Home server</div><div class="s">Checks every 10 minutes</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="section-label">03 / The Build</div>
+  <h2>From photos to a listing</h2>
+  <div class="prose">
+    <p>Photos come off the phone in a batch and get sorted into one folder per item. A contact sheet goes to a vision model, which identifies the item and writes a facts file: make, model, what is in the box, visible wear. The rule set at intake is to photograph the serial or spec label of anything that has one, because the photo set becomes the permanent record of which physical unit a listing was.</p>
+    <p>Pricing works from what sold, not what is listed. Asking prices set a ceiling. Sold data decides the number, and more than once it overruled a guess, in both directions.</p>
+    <p>The draft is a structured file per item: title, category, condition, item specifics, description, price, offer floor, package weight and dimensions. Before anything is written to eBay a preflight step checks it. Condition has to be one the category actually allows. Package weight has to be present, because a batch of nine once failed at publish for lack of it. The offer floor can't sit so close to the price that it silently declines every reasonable offer.</p>
+    <p>Publishing goes through eBay's selling API, and the engine then reads the live listing back to confirm the price on the page matches what was intended. Messages, offers to watchers, refunds and order status all run from the same command line.</p>
+  </div>
+  <div class="grid2">
+    <figure><img src="img/02-listing-keypad.jpg" alt="A security system keypad with its teal cover flipped open, photographed on a white surface" loading="lazy" width="720" height="960"><figcaption>A listing photo. Keypad, cover open.</figcaption></figure>
+    <figure><img src="img/03-listing-touchscreen.jpg" alt="A white wall-mount touchscreen panel photographed from the front on a white surface" loading="lazy" width="720" height="960"><figcaption>Secondary touchscreen. Front view, shot on a phone.</figcaption></figure>
+  </div>
+  <h2>After a sale</h2>
+  <div class="prose">
+    <p>A scheduled job on a home server checks for paid orders every ten minutes. For a new one it buys the shipping label for the service the buyer paid for, never spending more than the buyer paid for shipping, and never auto-spending on a free-shipping order. The label prints on a 4x6 thermal printer and the packing slip prints on paper on a different printer. The two are never crossed. Then a message goes out saying it is done, or saying exactly why it stopped.</p>
+    <p>In December an order came in at 2 a.m. The label was bought and printed ten minutes later and the slip a minute after that, with nobody awake.</p>
+  </div>
+</section>
+
+<section>
+  <div class="section-label">04 / One Decision</div>
+  <h2>A failure that looked like success, and the reverse</h2>
+  <div class="prose">
+    <p>The first guard on printing was against false success: a print job the system accepts for a printer that is switched off. So a print only counts once the job has actually left the queue.</p>
+    <p>Then the opposite happened. One machine reported a successful print in different words than the other, the check read it as a failure, and the job retried every ten minutes. One label printed four times. A guard against false success had become a false failure, and that is the worse of the two, because it spends real labels every cycle.</p>
+    <p>The fix was to cap the failure itself rather than chase that one cause. Three failed attempts on the same order and document halts it and sends a message. Later a desktop the label printer depends on was down for about nine hours. The pipeline tried three times, stopped, and wasted nothing.</p>
+    <p>A second incident came from two machines that could both print. One kept a record of what it printed that the other never read, and a label went out twice. Every print now writes to one shared record before anything else can run.</p>
+  </div>
+</section>
+
+<section>
+  <div class="section-label">05 / What It Taught</div>
+  <h2>Count the boxes</h2>
+  <div class="prose">
+    <p>Two oversells came in two days. In one, the photos showed two boxes and the listing said three. Intake now counts distinct units in the photos, told apart by wear and seal state, and reconciles that count against the declared quantity before anything publishes.</p>
+    <p>A processor with unknown firmware that had never been bench-powered sat unsold until the listing said so plainly. It sold for $268.06 after the rewrite, above the asking price it had before.</p>
+  </div>
+</section>
+
+<section>
+  <div class="section-label">Credits</div>
+  <div class="credits">
+    <div class="r">System design, specification + operation</div><div>John Ray Rappa, Futureproof AV</div>
+    <div class="r">Code</div><div>AI coding agents, directed and reviewed by John Ray Rappa</div>
+    <div class="r">Marketplace</div><div>eBay selling APIs</div>
+  </div>
+</section>
+
+<section class="contact">
+  <div class="section-label">Contact</div>
+  <h2>Tell me about your project</h2>
+  <p>Describe what you're building. I'll follow up within 24 hours with an honest assessment of whether I'm the right fit.</p>
+  <a href="mailto:futureproofav@gmail.com?subject=Project%20Inquiry" class="cta">futureproofav@gmail.com</a>
+</section>
+
+<footer>Futureproof AV / Los Angeles, CA</footer>
+
+</body>
+</html>

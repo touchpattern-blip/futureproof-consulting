@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GRUND: rebuilding a Gothic pinnacle from its 1486 instructions / Futureproof AV</title>
+<meta name="description" content="GRUND is a constructive geometry engine that rebuilds the late Gothic pinnacle from Mathes Roriczer's 1486 booklet by compass and straightedge alone, in exact arithmetic, and checks the result against the original woodcuts.">
+<meta property="og:title" content="GRUND: rebuilding a Gothic pinnacle from its 1486 instructions / Futureproof AV">
+<meta property="og:description" content="Every point derived from one base measure by compass and straightedge, in exact arithmetic, checked against the 1486 woodcuts.">
+<meta property="og:image" content="https://futureproofav.com/work/grund-gothic-geometry/img/01-hero-ground-to-pinnacle.jpg">
+<meta property="og:type" content="article">
+<link rel="stylesheet" href="/work/work.css">
+</head>
+<body>
+
+<nav class="topbar">
+  <a href="/">Futureproof AV</a>
+  <a href="/work/">Selected Work</a>
+  <a href="/about/">About</a>
+  <a href="/about/resume.pdf">Resume</a>
+</nav>
+
+<header class="title">
+  <div class="eyebrow">Case Study / Research and Fabrication / 2026</div>
+  <h1>GRUND</h1>
+  <p class="dek">A geometry engine that rebuilds a late Gothic pinnacle the way the masons who designed it worked: one base measure, a compass, a straightedge, and nothing placed by coordinate. The instructions come from a booklet printed in Regensburg in 1486.</p>
+</header>
+
+<figure class="hero">
+  <img src="img/01-hero-ground-to-pinnacle.jpg" alt="Three line drawings on white: a square ground plan with its construction lines, the pinnacle body drawn up from it, and the finished pinnacle beside its own small ground plan" width="1800" height="1125">
+  <figcaption>Ground plan, body, finished pinnacle. Every line derived from the first square.</figcaption>
+</figure>
+
+<section>
+  <div class="section-label">01 / The Job</div>
+  <h2>A method, not a shape</h2>
+  <div class="prose">
+    <p>Medieval masons designed generatively. They started from one measure and derived every other dimension from it with compass and straightedge, so every part of a building is in proportion to every other part by construction. Mathes Roriczer, master of works at Regensburg Cathedral, printed one of the few surviving descriptions of the procedure in 1486: a short booklet on how to draw a pinnacle. He says in the dedication that it comes <em>ausz dem grunde der geometrey</em>, out of the ground of geometry. The engine takes its name from that line.</p>
+    <p>CAD places geometry at coordinates. Even parametric CAD places it at computed coordinates. The goal here was a tool that cannot place anything: every point has to be derived from earlier points by a legal construction, traced back to a single seed. Ask it for a dimension the compass cannot reach and it returns an error, not a number.</p>
+  </div>
+</section>
+
+<section>
+  <div class="section-label">02 / Facts</div>
+  <div class="facts">
+    <div class="fact"><div class="k">Source</div><div class="v">Roriczer, 1486</div><div class="s">The pinnacle booklet</div></div>
+    <div class="fact"><div class="k">Construction</div><div class="v">387 nodes</div><div class="s">One seed</div></div>
+    <div class="fact"><div class="k">Height</div><div class="v">13 base measures</div><div class="s">Exactly, 6 + 7</div></div>
+    <div class="fact"><div class="k">Arithmetic</div><div class="v">Exact</div><div class="s">No floating point until export</div></div>
+    <div class="fact"><div class="k">Tests</div><div class="v">31</div><div class="s">All exact</div></div>
+    <div class="fact"><div class="k">Flagged readings</div><div class="v">4</div><div class="s">Where the text is ambiguous</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="section-label">03 / The Build</div>
+  <h2>Exact arithmetic</h2>
+  <div class="prose">
+    <p>The one decision that could not be undone came first. In floating point you can draw a √2 but you can never prove a length is the base measure times √2, and that proof is the point. So the engine computes in exact algebraic numbers. The whole ground plan turns out to live in numbers built from one radical, √2. The outer square is 1, the middle square √2/2, the inner square 1/2, and the buttress tips project 5/4 minus 7/8 √2. Floats appear only at export.</p>
+    <p>Roriczer's operations became a small vocabulary of thirteen: square on a segment, rotate a square 45 degrees, bisect, divide a segment into equal parts, transfer a length, intersect, and so on. His text, read in the original Early New High German, became a script of those operations.</p>
+  </div>
+  <div class="grid2">
+    <figure><img src="img/04-ground-construction.jpg" alt="Square ground plan of the pinnacle with three nested squares, corner buttresses, and dashed construction diagonals" loading="lazy" width="1000" height="1333"><figcaption>The ground plan with its construction left in.</figcaption></figure>
+    <figure><img src="img/03-solid.jpg" alt="Gold three-dimensional model of the finished pinnacle standing on a dark grid" loading="lazy" width="1000" height="1333"><figcaption>The same pinnacle as a solid, lofted from the exact sections.</figcaption></figure>
+  </div>
+  <h2>Drawing up from the plan</h2>
+  <div class="prose">
+    <p>The elevation is drawn out of the ground plan, literally. Not one height in it is typed as a number. Each one is a compass opening taken from the plan and carried, unchanged, to the elevation sheet. The engine enforces this rather than trusting it: it will not measure a distance across two sheets, so the only thing that can cross is an opening.</p>
+    <p>The spire, the finial and the crockets followed the same way. The crockets were the first element that needed a length outside the √2 numbers, the slanted length of the taper itself, and the tests pin that this happens exactly once.</p>
+  </div>
+  <figure class="wide"><img src="img/02-spire-flower-crockets.jpg" alt="Three construction sheets side by side: the spire, the finial with its cross-arms, and the crockets, each beside the body and a small ground plan" loading="lazy" width="1800" height="735"><figcaption>Spire, finial, crockets. Each sheet carries its openings from the same plan.</figcaption></figure>
+</section>
+
+<section>
+  <div class="section-label">04 / One Decision</div>
+  <h2>The woodcut is the answer key</h2>
+  <div class="prose">
+    <p>The booklet prints the finished figures as woodcuts. Each stage was checked by overlaying the generated drawing on the scanned woodcut. The ground plan was registered on its outer square alone, with nothing else fitted, and 87.5 percent of sampled points fall inside the woodcut's own printed line. The worst square is off by about half a line width.</p>
+    <p>Where the text and the woodcut disagreed, the woodcut won the default, and the other reading was kept as a named parameter instead of dropped. There are four of these. One is a real conflict from 1486: the text gives the finial's arm depth as two thirds, the woodcut draws √2/4, and one of the two craftsmen erred. Every flagged choice is printed on the drawing's provenance card, so none of them is silent.</p>
+    <p>The overlays also turned up things nobody wrote down. The finial is mirror-symmetric about its arm box, by two entirely separate chains of construction. The text never says so. The woodcut draws it.</p>
+  </div>
+</section>
+
+<section>
+  <div class="section-label">05 / Where It Goes</div>
+  <h2>From the drawing to an object</h2>
+  <div class="prose">
+    <p>The output is ready to make. The engine exports SVG for laser cutting and engraving, a printable STL and an OpenSCAD model of the solid, and laser cut kits in two styles: stacked layers registered on dowels, and interlocking slotted profiles. Kerf is accounted for in the cut lines.</p>
+    <p>The same refusal applies to ratios. The engine accepts just intonation, the golden ratio and the square roots the compass produces. It refuses equal temperament, π and any bare frequency, each with a stated reason. A companion teaching tool, the Geometry Machine, teaches the compass and straightedge moves underneath it, in the browser.</p>
+    <p>The next step is the larger texts. The manuscript master builders' books describe whole churches keyed on the width of the choir, and the same kernel is meant to carry them.</p>
+  </div>
+</section>
+
+<section>
+  <div class="section-label">Credits</div>
+  <div class="credits">
+    <div class="r">Concept, research + direction</div><div>John Ray Rappa, Futureproof AV</div>
+    <div class="r">Engine code</div><div>AI coding agents, directed and reviewed by John Ray Rappa</div>
+    <div class="r">Source</div><div>Mathes Roriczer, booklet on the pinnacle, Regensburg, 1486</div>
+  </div>
+</section>
+
+<section class="contact">
+  <div class="section-label">Contact</div>
+  <h2>Tell me about your project</h2>
+  <p>Describe what you're building. I'll follow up within 24 hours with an honest assessment of whether I'm the right fit.</p>
+  <a href="mailto:futureproofav@gmail.com?subject=Project%20Inquiry" class="cta">futureproofav@gmail.com</a>
+</section>
+
+<footer>Futureproof AV / Los Angeles, CA</footer>
+
+</body>
+</html>
